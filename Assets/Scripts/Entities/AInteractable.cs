@@ -65,6 +65,9 @@ public abstract class AInteractable : MonoBehaviour, IInteractable
 
     public virtual void OnGrab(Transform holdPoint)
     {
+        if (TryGetComponent(out StickToTarget sticky))
+            sticky.Unstick();
+
         _isGrabbed = true;
         SetMaterial(_isInteracted && _interactMaterial != null ? _interactMaterial : _baseMaterial);
 
