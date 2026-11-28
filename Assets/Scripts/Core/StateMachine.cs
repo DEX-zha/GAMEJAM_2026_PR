@@ -1,5 +1,5 @@
-
-public class EntityStateMachine
+using UnityEngine;
+public class EntityStateMachine : MonoBehaviour
 {
     private IState _currentState;
 
