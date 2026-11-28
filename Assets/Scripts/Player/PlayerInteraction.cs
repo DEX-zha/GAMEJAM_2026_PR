@@ -15,6 +15,16 @@ public class PlayerInteraction : MonoBehaviour
     private Vector3 _lastHoldPosition;
     private Vector3 _holdVelocity;
 
+    public AInteractable GetHeldItem()
+    {
+        return (AInteractable)_heldItem;
+    }
+
+    public void ReleaseHeldItem()
+    {
+        DropHeldItem(false);
+    }
+
     private void Awake()
     {
         if (cameraTransform == null && Camera.main != null)
