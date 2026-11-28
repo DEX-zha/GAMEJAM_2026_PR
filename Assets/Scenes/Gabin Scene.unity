@@ -864,6 +864,7 @@ GameObject:
   - component: {fileID: 195837268}
   - component: {fileID: 195837269}
   - component: {fileID: 195837270}
+  - component: {fileID: 195837271}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -1044,6 +1045,21 @@ MonoBehaviour:
   playerInteraction: {fileID: 195837269}
   cameraTransform: {fileID: 330585546}
   placeDistance: 4
+  hiddenItemTag: HiddenItem
+--- !u!114 &195837271
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 195837262}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aedc4bf0f8095451582f2ae9cbb565f4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerHunter
+  cameraTransform: {fileID: 330585546}
+  reachDistance: 4
   hiddenItemTag: HiddenItem
 --- !u!1 &253263634
 GameObject:

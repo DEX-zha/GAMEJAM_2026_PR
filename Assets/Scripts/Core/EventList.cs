@@ -3,5 +3,6 @@ using UnityEngine;
 
 public struct ItemFoundEvent
 {
+    public GameObject item;
 }
 
