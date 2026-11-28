@@ -100,6 +100,6 @@ public abstract class AInteractable : MonoBehaviour, IInteractable
         OnDrop();
 
         if (_rb != null)
-            _rb.AddForce(force, ForceMode.Impulse);
+            _rb.linearVelocity = force;
     }
 }

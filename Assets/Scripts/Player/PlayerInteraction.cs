@@ -7,10 +7,13 @@ public class PlayerInteraction : MonoBehaviour
     [SerializeField] private Transform cameraTransform;
     [SerializeField] private Transform holdPoint;
     [SerializeField] private float interactDistance = 4f;
+    [SerializeField] private float throwMultiplier = 1f;
 
     private PlayerInputActions _input;
     private IInteractable _currentHovered;
     private IInteractable _heldItem;
+    private Vector3 _lastHoldPosition;
+    private Vector3 _holdVelocity;
 
     private void Awake()
     {
@@ -34,7 +37,7 @@ public class PlayerInteraction : MonoBehaviour
     private void OnDisable()
     {
         _input.Player.Disable();
-        DropHeldItem();
+        DropHeldItem(false);
         ClearHover();
     }
 
@@ -63,6 +66,16 @@ public class PlayerInteraction : MonoBehaviour
         _currentHovered?.OnHover();
     }
 
+    private void LateUpdate()
+    {
+        if (_heldItem == null || holdPoint == null || Time.deltaTime <= 0.0001f)
+            return;
+
+        Vector3 instantVelocity = (holdPoint.position - _lastHoldPosition) / Time.deltaTime;
+        _holdVelocity = Vector3.Lerp(_holdVelocity, instantVelocity, Mathf.Clamp01(Time.deltaTime * 15f));
+        _lastHoldPosition = holdPoint.position;
+    }
+
     public void OnGrab(InputAction.CallbackContext context)
     {
         if (context.performed)
@@ -72,11 +85,13 @@ public class PlayerInteraction : MonoBehaviour
                 _heldItem = _currentHovered;
                 ClearHover();
                 _heldItem.OnGrab(holdPoint);
+                _lastHoldPosition = holdPoint.position;
+                _holdVelocity = Vector3.zero;
             }
         }
         else if (context.canceled)
         {
-            DropHeldItem();
+            DropHeldItem(true);
         }
     }
 
@@ -108,13 +123,18 @@ public class PlayerInteraction : MonoBehaviour
         return null;
     }
 
-    private void DropHeldItem()
+    private void DropHeldItem(bool throwWithVelocity)
     {
         if (_heldItem == null)
             return;
 
-        _heldItem.OnDrop();
+        if (throwWithVelocity)
+            _heldItem.OnThrow(_holdVelocity * throwMultiplier);
+        else
+            _heldItem.OnDrop();
+
         _heldItem = null;
+        _holdVelocity = Vector3.zero;
     }
 
     private void ClearHover()
