@@ -5,61 +5,51 @@ public class PlayerManager : MonoBehaviour
     [SerializeField] private PlayerHiding playerHiding;
     [SerializeField] private PlayerHunter playerHunter;
     [SerializeField] private PlayerController playerController;
+    [SerializeField] private PlayerInteraction playerInteraction;
+    [SerializeField] private PlayerCrouch playerCrouch;
 
-    private bool isHiding = true;
+    private bool _isHiding = true;
+    private bool _controlsEnabled;
 
     private void Awake()
     {
         if (playerHiding == null)
             playerHiding = GetComponent<PlayerHiding>();
-
         if (playerHunter == null)
             playerHunter = GetComponent<PlayerHunter>();
-
         if (playerController == null)
             playerController = GetComponent<PlayerController>();
-    }
-
-    private void Start()
-    {
-        SwitchPlayerMode(isHiding);
+        if (playerInteraction == null)
+            playerInteraction = GetComponent<PlayerInteraction>();
+        if (playerCrouch == null)
+            playerCrouch = GetComponent<PlayerCrouch>();
     }
 
     public void SwitchPlayerMode()
     {
-        isHiding = !isHiding;
-        SwitchPlayerMode(isHiding);
+        SwitchPlayerMode(!_isHiding);
     }
 
     public void SwitchPlayerMode(bool hiding)
     {
-        if (playerHiding != null)
-            playerHiding.enabled = hiding;
-
-        if (playerHunter != null)
-            playerHunter.enabled = !hiding;
+        _isHiding = hiding;
+        playerHiding.enabled = hiding;
+        playerHunter.enabled = !hiding;
+        SetGameplayControlsEnabled(_controlsEnabled);
     }
 
     public void TeleportPlayer(Vector3 position)
     {
-        if (playerController == null)
-        {
-            Debug.LogError($"[PlayerManager] playerController is missing on '{name}', cannot teleport the player.");
-            return;
-        }
-
         playerController.TeleportTo(position);
     }
 
     public void SetGameplayControlsEnabled(bool enabled)
     {
-        if (playerHiding != null)
-            playerHiding.SetControlsEnabled(enabled);
-
-        if (playerHunter != null)
-            playerHunter.SetControlsEnabled(enabled);
-
-        if (playerController != null)
-            playerController.SetControlsEnabled(enabled);
+        _controlsEnabled = enabled;
+        playerHiding.SetControlsEnabled(enabled && _isHiding);
+        playerHunter.SetControlsEnabled(enabled && !_isHiding);
+        playerController.SetControlsEnabled(enabled);
+        playerInteraction.enabled = enabled;
+        playerCrouch.enabled = enabled;
     }
 }

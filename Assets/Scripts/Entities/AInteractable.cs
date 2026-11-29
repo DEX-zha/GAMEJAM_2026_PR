@@ -26,6 +26,17 @@ public abstract class AInteractable : MonoBehaviour, IInteractable
             _baseMaterial = _renderer.sharedMaterial;
     }
 
+    protected virtual void OnCollisionEnter(Collision collision)
+    {
+        if (_rb == null || !_rb.isKinematic || _isGrabbed || !collision.collider.CompareTag("Player"))
+            return;
+
+        if (TryGetComponent(out StickToTarget sticky) && sticky.IsStuck)
+            return;
+
+        _rb.isKinematic = false;
+    }
+
     public virtual bool CanGrab()
     {
         return isGrabbable;
@@ -52,7 +63,7 @@ public abstract class AInteractable : MonoBehaviour, IInteractable
     {
         _isInteracted = !_isInteracted;
         if (isGrabbed && _interactMaterialWhileGrabbed != null)
-            SetMaterial(_isInteracted && _interactMaterialWhileGrabbed != null ? _interactMaterialWhileGrabbed : _baseMaterial);
+            SetMaterial(_isInteracted ? _interactMaterialWhileGrabbed : _baseMaterial);
         else
             SetMaterial(_isInteracted && _interactMaterial != null ? _interactMaterial : _baseMaterial);
     }
@@ -93,6 +104,8 @@ public abstract class AInteractable : MonoBehaviour, IInteractable
         if (_rb != null)
         {
             _rb.isKinematic = false;
+            _rb.useGravity = true;
+            _rb.collisionDetectionMode = CollisionDetectionMode.ContinuousSpeculative;
             _rb.linearVelocity = Vector3.zero;
             _rb.angularVelocity = Vector3.zero;
         }

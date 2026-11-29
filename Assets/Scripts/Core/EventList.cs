@@ -19,3 +19,7 @@ public struct ItemUnstuckEvent
 public struct PendingNextEvent
 {
 }
+
+public struct RoundStartEvent
+{
+}

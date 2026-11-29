@@ -1,3 +1,4 @@
+using System.Linq;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using PlayerInputActions = global::PlayerInput;
@@ -8,6 +9,7 @@ public class PlayerInteraction : MonoBehaviour
     [SerializeField] private Transform holdPoint;
     [SerializeField] private float interactDistance = 4f;
     [SerializeField] private float throwMultiplier = 1f;
+    [SerializeField] private GameObject grabEffect;
 
     private PlayerInputActions _input;
     private IInteractable _currentHovered;
@@ -84,6 +86,8 @@ public class PlayerInteraction : MonoBehaviour
         Vector3 instantVelocity = (holdPoint.position - _lastHoldPosition) / Time.deltaTime;
         _holdVelocity = Vector3.Lerp(_holdVelocity, instantVelocity, Mathf.Clamp01(Time.deltaTime * 15f));
         _lastHoldPosition = holdPoint.position;
+
+        KeepInFront(((Component)_heldItem).transform);
     }
 
     public void OnGrab(InputAction.CallbackContext context)
@@ -95,6 +99,8 @@ public class PlayerInteraction : MonoBehaviour
                 _heldItem = _currentHovered;
                 ClearHover();
                 _heldItem.OnGrab(holdPoint);
+                if (grabEffect != null)
+                    Destroy(Instantiate(grabEffect, holdPoint.position, Quaternion.identity), 2f);
                 _lastHoldPosition = holdPoint.position;
                 _holdVelocity = Vector3.zero;
             }
@@ -112,7 +118,9 @@ public class PlayerInteraction : MonoBehaviour
 
         if (_heldItem != null)
         {
-            if (_heldItem.CanInteract())
+            if (FindInteractable() is Door door)
+                door.OnInteract(false);
+            else if (_heldItem.CanInteract())
                 _heldItem.OnInteract(true);
             return;
         }
@@ -138,6 +146,8 @@ public class PlayerInteraction : MonoBehaviour
         if (_heldItem == null)
             return;
 
+        KeepInFront(((Component)_heldItem).transform);
+
         if (throwWithVelocity)
             _heldItem.OnThrow(_holdVelocity * throwMultiplier);
         else
@@ -145,6 +155,27 @@ public class PlayerInteraction : MonoBehaviour
 
         _heldItem = null;
         _holdVelocity = Vector3.zero;
+    }
+
+    private void KeepInFront(Transform item)
+    {
+        Vector3 from = cameraTransform.position;
+        Vector3 dir = holdPoint.position - from;
+        float distance = dir.magnitude;
+        dir /= distance;
+        item.position = holdPoint.position;
+
+        Renderer shape = item.GetComponentInChildren<Renderer>();
+        float radius = shape != null ? Mathf.Max(0.1f, shape.bounds.extents.magnitude) : 0.2f;
+
+        foreach (RaycastHit hit in Physics.RaycastAll(from, dir, distance + radius, ~0, QueryTriggerInteraction.Ignore).OrderBy(h => h.distance))
+        {
+            if (hit.transform.IsChildOf(item) || hit.collider.CompareTag("Player"))
+                continue;
+
+            item.position = from + dir * Mathf.Max(0.15f, hit.distance - radius);
+            return;
+        }
     }
 
     private void ClearHover()

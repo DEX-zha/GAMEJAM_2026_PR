@@ -4,8 +4,8 @@
 TagManager:
   serializedVersion: 3
   tags:
-  - WindArea
-  - HiddenItem
+  - NoCollider
+  - Locked
   layers:
   - Default
   - TransparentFX

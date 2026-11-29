@@ -8,6 +8,7 @@ public class PlayerHiding : MonoBehaviour
     [SerializeField] private Transform cameraTransform;
     [SerializeField] private float placeDistance = 4f;
     [SerializeField] private string hiddenItemTag = "HiddenItem";
+    [SerializeField] private string[] forbiddenSurfaces = { "Tree", "Plant", "Bush", "Hedge", "Grass", "Flower", "Reed", "Liane", "Lillypad", "Water", "Eau", "Cloud", "Ciel" };
 
     private PlayerInputActions _input;
 
@@ -55,18 +56,19 @@ public class PlayerHiding : MonoBehaviour
             return;
 
         Ray ray = new Ray(cameraTransform.position, cameraTransform.forward);
-        if (!Physics.Raycast(ray, out RaycastHit hit, placeDistance))
+        if (!Physics.Raycast(ray, out RaycastHit hit, placeDistance, ~0, QueryTriggerInteraction.Ignore))
             return;
 
         if (!string.IsNullOrEmpty(hiddenItemTag) && hit.collider.CompareTag(hiddenItemTag))
             return;
 
-        if (hit.collider.transform.IsChildOf(held.transform))
+        if (hit.collider.transform.IsChildOf(held.transform) || hit.collider.CompareTag("Player") || IsForbidden(hit.collider.transform))
             return;
 
-        AInteractable target = hit.collider.GetComponentInParent<AInteractable>();
-        if (target == null || target == held)
+        AInteractable interactable = hit.collider.GetComponentInParent<AInteractable>();
+        if (interactable == held)
             return;
+        Transform target = interactable != null ? interactable.transform : hit.collider.transform;
 
         playerInteraction.ReleaseHeldItem();
 
@@ -107,19 +109,22 @@ public class PlayerHiding : MonoBehaviour
 
         if (!held.TryGetComponent(out StickToTarget sticky))
             sticky = held.gameObject.AddComponent<StickToTarget>();
-        sticky.Stick(target.transform, col, hit.collider);
+        sticky.Stick(target, col, hit.collider);
 
         EventBus<ItemHiddenEvent>.Raise(new ItemHiddenEvent { item = held.gameObject });
     }
 
     public void SetControlsEnabled(bool enabled)
     {
-        if (_input == null)
-            return;
+        _input.Player.SetEnabled(enabled);
+    }
 
-        if (enabled)
-            _input.Player.Enable();
-        else
-            _input.Player.Disable();
+    private bool IsForbidden(Transform surface)
+    {
+        for (Transform t = surface; t != null; t = t.parent)
+            foreach (string word in forbiddenSurfaces)
+                if (t.name.IndexOf(word, System.StringComparison.OrdinalIgnoreCase) >= 0)
+                    return true;
+        return false;
     }
 }

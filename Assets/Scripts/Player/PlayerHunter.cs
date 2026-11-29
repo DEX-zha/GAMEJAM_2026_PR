@@ -52,19 +52,11 @@ public class PlayerHunter : MonoBehaviour
             return;
 
         EventBus<ItemFoundEvent>.Raise(new ItemFoundEvent { item = target.gameObject });
-        Debug.Log($"Hidden item found: {target.name}");
-
-        Destroy(target.gameObject);
+        target.gameObject.SetActive(false);
     }
 
     public void SetControlsEnabled(bool enabled)
     {
-        if (_input == null)
-            return;
-
-        if (enabled)
-            _input.Player.Enable();
-        else
-            _input.Player.Disable();
+        _input.Player.SetEnabled(enabled);
     }
 }

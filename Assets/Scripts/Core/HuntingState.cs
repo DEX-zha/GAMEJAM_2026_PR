@@ -1,64 +1,44 @@
-using UnityEngine;
-
-public class HuntingState : IState
+public class HuntingState : TimedState
 {
-    private readonly GameManager _gameManager;
-    private readonly float _duration;
-    private float _timeRemaining;
     private int _foundFruits;
-
     private EventBinding<ItemFoundEvent> _itemFoundBinding;
 
-    public float GetTimeRemaining()
+    public HuntingState(GameManager gameManager, float duration) : base(gameManager, duration)
     {
-        return Mathf.Max(0f, _timeRemaining);
     }
 
-    public HuntingState(GameManager gameManager, float duration)
+    public override void Enter()
     {
-        _gameManager = gameManager;
-        _duration = duration;
-    }
-
-    public void Enter()
-    {
-        _timeRemaining = _duration;
         _foundFruits = 0;
-
-        if (_itemFoundBinding == null)
-            _itemFoundBinding = new EventBinding<ItemFoundEvent>(OnItemFound);
+        _itemFoundBinding ??= new EventBinding<ItemFoundEvent>(OnItemFound);
         EventBus<ItemFoundEvent>.Register(_itemFoundBinding);
 
-        _gameManager.GetPlayerManager().SwitchPlayerMode(false);
-        _gameManager.GetPlayerManager().TeleportPlayer(_gameManager.GetHuntingSpawnPoint().position);
-        _gameManager.GetPlayerManager().SetGameplayControlsEnabled(true);
-        _gameManager.GetUIManager().ShowHuntingHUD();
+        Player.SwitchPlayerMode(false);
+        base.Enter();
+        Player.TeleportPlayer(_gameManager.GetHuntingSpawnPoint().position);
+        UI.ShowHuntingHUD();
     }
 
-    public void Tick(float deltaTime)
-    {
-        _timeRemaining -= deltaTime;
-
-        _gameManager.GetUIManager().GetHuntingHUD().SetTimer(_timeRemaining, _duration);
-        if (_timeRemaining <= 0f)
-        {
-            _gameManager.ChangeState(new ScoreState(_gameManager, _foundFruits, 0f));
-        }
-    }
-
-    public void Exit()
+    public override void Exit()
     {
         EventBus<ItemFoundEvent>.Deregister(_itemFoundBinding);
-        _gameManager.GetPlayerManager().SetGameplayControlsEnabled(false);
+        base.Exit();
+    }
+
+    protected override void ShowTimer(float remaining, float duration)
+    {
+        UI.GetHuntingHUD().SetTimer(remaining, duration);
+    }
+
+    protected override IState Next()
+    {
+        return new ScoreState(_gameManager, _foundFruits, 0f);
     }
 
     private void OnItemFound(ItemFoundEvent e)
     {
         _foundFruits++;
-
         if (_foundFruits >= _gameManager.GetTotalFruits())
-        {
             _gameManager.ChangeState(new ScoreState(_gameManager, _foundFruits, GetTimeRemaining()));
-        }
     }
 }

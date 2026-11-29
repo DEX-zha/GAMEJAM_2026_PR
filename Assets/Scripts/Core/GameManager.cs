@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class GameManager : MonoBehaviour
 {
@@ -13,65 +14,70 @@ public class GameManager : MonoBehaviour
     [SerializeField] private ScoreManager _scoreManager;
 
     private EntityStateMachine _stateMachine;
+    private bool _paused;
 
-    public float GetHidingDuration()
-    {
-        return hidingDuration;
-    }
+    public IState CurrentState => _stateMachine?.CurrentState;
 
-    public float GetHuntingDuration()
-    {
-        return huntingDuration;
-    }
+    public float GetHidingDuration() => hidingDuration;
+    public float GetHuntingDuration() => huntingDuration;
+    public int GetTotalFruits() => totalFruits;
+    public Transform GetHidingSpawnPoint() => _hidingSpawnPoint;
+    public Transform GetHuntingSpawnPoint() => _huntingSpawnPoint;
+    public PlayerManager GetPlayerManager() => _playerManager;
+    public UIManager GetUIManager() => _uiManager;
+    public ScoreManager GetScoreManager() => _scoreManager;
 
-    public int GetTotalFruits()
-    {
-        return totalFruits;
-    }
-
-    public Transform GetHidingSpawnPoint()
-    {
-        return _hidingSpawnPoint;
-    }
-
-    public Transform GetHuntingSpawnPoint()
-    {
-        return _huntingSpawnPoint;
-    }
-
-    public PlayerManager GetPlayerManager()
-    {
-        return _playerManager;
-    }
-
-    public UIManager GetUIManager()
-    {
-        return _uiManager;
-    }
-
-    public ScoreManager GetScoreManager()
-    {
-        return _scoreManager;
-    }
     private void Awake()
     {
-
         _stateMachine = new EntityStateMachine();
     }
 
     private void Start()
     {
-        // Flow : RoleSelectionState -> HidingState -> ControllerSwapState -> HuntingState -> ScoreState
-        ChangeState(new RoleSelectionState(this));
+        ChangeState(new MenuState(this));
     }
 
     private void Update()
     {
         _stateMachine.Tick(Time.deltaTime);
+
+        bool pausePressed = (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame)
+                         || (Gamepad.current != null && Gamepad.current.startButton.wasPressedThisFrame);
+        if (pausePressed)
+            TogglePause();
     }
 
     public void ChangeState(IState newState)
     {
         _stateMachine.TransitionTo(newState);
+    }
+
+    public void StartGame()
+    {
+        ChangeState(new RoleSelectionState(this));
+    }
+
+    public void BackToMenu()
+    {
+        _paused = false;
+        Time.timeScale = 1f;
+        ChangeState(new MenuState(this));
+    }
+
+    public void TogglePause()
+    {
+        if (CurrentState is not TimedState)
+            return;
+
+        _paused = !_paused;
+        Time.timeScale = _paused ? 0f : 1f;
+        _playerManager.SetGameplayControlsEnabled(!_paused);
+
+        if (_paused)
+            _uiManager.ShowPauseMenu();
+        else if (CurrentState is HidingState)
+            _uiManager.ShowHidingHUD();
+        else
+            _uiManager.ShowHuntingHUD();
     }
 }

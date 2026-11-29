@@ -6,12 +6,15 @@ public class SoundFXManager : MonoBehaviour
 
     [SerializeField] private AudioSource soundFXObject;
 
-    private void awake() {
+    private void Awake() {
         if (instance == null)
             instance = this;
     }
 
     public void playSoundFXClip(AudioClip audioClip, Transform spawnTransform, float volume) {
+        if (audioClip == null)
+            return;
+
         AudioSource audioSource = Instantiate(soundFXObject, spawnTransform.position, Quaternion.identity);
 
         audioSource.clip = audioClip;

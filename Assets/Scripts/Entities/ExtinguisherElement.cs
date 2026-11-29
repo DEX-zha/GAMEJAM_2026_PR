@@ -16,16 +16,7 @@ public class ExtinguisherElement : AInteractable
     public override void OnInteract(bool isGrabbed)
     {
         base.OnInteract(isGrabbed);
-        if (!isGrabbed)
-            return;
-
-        if (_isInteracted && _windAreaObject != null)
-        {
-            _windAreaObject.SetActive(true);
-        }
-        else if (!_isInteracted && _windAreaObject != null)
-        {
-            _windAreaObject.SetActive(false);
-        }
+        if (isGrabbed && _windAreaObject != null)
+            _windAreaObject.SetActive(_isInteracted);
     }
 }
