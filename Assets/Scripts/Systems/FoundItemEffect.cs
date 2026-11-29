@@ -4,6 +4,7 @@ public class FoundItemEffect : MonoBehaviour
 {
     [SerializeField] private GameObject effect;
     [SerializeField] private float lifetime = 3f;
+    [SerializeField] private AudioClip sound;
 
     private EventBinding<ItemFoundEvent> _binding;
 
@@ -21,5 +22,6 @@ public class FoundItemEffect : MonoBehaviour
     private void OnItemFound(ItemFoundEvent e)
     {
         Destroy(Instantiate(effect, e.item.transform.position, Quaternion.identity), lifetime);
+        SoundFXManager.instance.playSoundFXClip(sound, e.item.transform, 1f);
     }
 }

@@ -10,9 +10,12 @@ public class MusicManager : MonoBehaviour
     [SerializeField] private AudioClip huntingMusic;
     [SerializeField] private AudioClip scoreMusic;
     [SerializeField] private float fadeSpeed = 0.6f;
+    [SerializeField] private AudioSource lastSeconds;
+    [SerializeField] private float lastSecondsTime = 15f;
 
     private AudioSource _source;
     private float _volume;
+    private IState _warned;
 
     private void Awake()
     {
@@ -23,7 +26,19 @@ public class MusicManager : MonoBehaviour
 
     private void Update()
     {
-        AudioClip wanted = ClipFor(gameManager.CurrentState);
+        IState state = gameManager.CurrentState;
+        if (state is TimedState timed && state != _warned && timed.GetTimeRemaining() <= lastSecondsTime)
+        {
+            _warned = state;
+            lastSeconds.Play();
+        }
+        else if (_warned != null && state != _warned)
+        {
+            _warned = null;
+            lastSeconds.Stop();
+        }
+
+        AudioClip wanted = ClipFor(state);
 
         if (_source.clip != wanted)
         {
