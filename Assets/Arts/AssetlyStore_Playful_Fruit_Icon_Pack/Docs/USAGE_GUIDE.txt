@@ -1,0 +1,36 @@
+Quick Usage Guide
+
+Best folder for most buyers:
+Assets/PNG/512x512/outline
+
+Styles included:
+
+- no-outline: softer artwork without an outer outline
+- outline: bold dark outline style for high-contrast UI
+- color-outline: colored artwork with a thin purple outline
+- white-outline: white border style for dark backgrounds, thumbnails, stickers, and high-contrast UI
+
+Use 1024x1024 PNG files when:
+- You need high-resolution UI art.
+- You plan to resize icons down inside your game engine.
+- You want crisp previews or marketing screenshots.
+
+Use 512x512 PNG files when:
+- You need a balanced size for most game UI work.
+- You are importing into Unity, Godot, GameMaker, Construct, or a web game.
+
+Use 256x256 PNG files when:
+- You need smaller UI icons.
+- You want lighter assets for prototypes or web builds.
+
+Use SVG files when:
+- You need scalable vector artwork.
+- You want to recolor or edit paths in a vector editor.
+
+Adobe Illustrator per-asset files are not included in this release. A combined master AI file may be added in a later update.
+
+Import notes:
+- PNG files have transparent backgrounds.
+- PNG files are square canvases.
+- Filenames are lowercase and game-engine friendly.
+- The fruit-icon-list.csv file maps display names to filenames.

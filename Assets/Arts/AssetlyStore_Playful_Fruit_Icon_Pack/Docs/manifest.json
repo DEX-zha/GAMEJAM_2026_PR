@@ -1,0 +1,961 @@
+{
+  "pack_name": "AssetlyStore Playful Fruit Icon Pack",
+  "version": "1.3.0",
+  "asset_count": 24,
+  "variant_count_per_asset": 4,
+  "total_icon_variants": 96,
+  "png_sizes": [
+    "1024x1024",
+    "512x512",
+    "256x256"
+  ],
+  "formats": [
+    "PNG",
+    "SVG"
+  ],
+  "variants": [
+    "no-outline",
+    "outline",
+    "color-outline",
+    "white-outline"
+  ],
+  "note": "Adobe Illustrator per-asset files are not included in this release. A master AI file may be added in a later release.",
+  "assets": [
+    {
+      "display_name": "Apple",
+      "filename_slug": "apple",
+      "source_folder": "Apple",
+      "included_variants": [
+        "no-outline",
+        "outline",
+        "color-outline",
+        "white-outline"
+      ],
+      "files": {
+        "PNG": {
+          "1024x1024": {
+            "no-outline": "Assets/PNG/1024x1024/no-outline/apple.png",
+            "outline": "Assets/PNG/1024x1024/outline/apple.png",
+            "color-outline": "Assets/PNG/1024x1024/color-outline/apple.png",
+            "white-outline": "Assets/PNG/1024x1024/white-outline/apple.png"
+          },
+          "512x512": {
+            "no-outline": "Assets/PNG/512x512/no-outline/apple.png",
+            "outline": "Assets/PNG/512x512/outline/apple.png",
+            "color-outline": "Assets/PNG/512x512/color-outline/apple.png",
+            "white-outline": "Assets/PNG/512x512/white-outline/apple.png"
+          },
+          "256x256": {
+            "no-outline": "Assets/PNG/256x256/no-outline/apple.png",
+            "outline": "Assets/PNG/256x256/outline/apple.png",
+            "color-outline": "Assets/PNG/256x256/color-outline/apple.png",
+            "white-outline": "Assets/PNG/256x256/white-outline/apple.png"
+          }
+        },
+        "SVG": {
+          "no-outline": "Assets/SVG/no-outline/apple.svg",
+          "outline": "Assets/SVG/outline/apple.svg",
+          "color-outline": "Assets/SVG/color-outline/apple.svg",
+          "white-outline": "Assets/SVG/white-outline/apple.svg"
+        }
+      }
+    },
+    {
+      "display_name": "Avocado",
+      "filename_slug": "avocado",
+      "source_folder": "Avocado",
+      "included_variants": [
+        "no-outline",
+        "outline",
+        "color-outline",
+        "white-outline"
+      ],
+      "files": {
+        "PNG": {
+          "1024x1024": {
+            "no-outline": "Assets/PNG/1024x1024/no-outline/avocado.png",
+            "outline": "Assets/PNG/1024x1024/outline/avocado.png",
+            "color-outline": "Assets/PNG/1024x1024/color-outline/avocado.png",
+            "white-outline": "Assets/PNG/1024x1024/white-outline/avocado.png"
+          },
+          "512x512": {
+            "no-outline": "Assets/PNG/512x512/no-outline/avocado.png",
+            "outline": "Assets/PNG/512x512/outline/avocado.png",
+            "color-outline": "Assets/PNG/512x512/color-outline/avocado.png",
+            "white-outline": "Assets/PNG/512x512/white-outline/avocado.png"
+          },
+          "256x256": {
+            "no-outline": "Assets/PNG/256x256/no-outline/avocado.png",
+            "outline": "Assets/PNG/256x256/outline/avocado.png",
+            "color-outline": "Assets/PNG/256x256/color-outline/avocado.png",
+            "white-outline": "Assets/PNG/256x256/white-outline/avocado.png"
+          }
+        },
+        "SVG": {
+          "no-outline": "Assets/SVG/no-outline/avocado.svg",
+          "outline": "Assets/SVG/outline/avocado.svg",
+          "color-outline": "Assets/SVG/color-outline/avocado.svg",
+          "white-outline": "Assets/SVG/white-outline/avocado.svg"
+        }
+      }
+    },
+    {
+      "display_name": "Banana",
+      "filename_slug": "banana",
+      "source_folder": "Banana",
+      "included_variants": [
+        "no-outline",
+        "outline",
+        "color-outline",
+        "white-outline"
+      ],
+      "files": {
+        "PNG": {
+          "1024x1024": {
+            "no-outline": "Assets/PNG/1024x1024/no-outline/banana.png",
+            "outline": "Assets/PNG/1024x1024/outline/banana.png",
+            "color-outline": "Assets/PNG/1024x1024/color-outline/banana.png",
+            "white-outline": "Assets/PNG/1024x1024/white-outline/banana.png"
+          },
+          "512x512": {
+            "no-outline": "Assets/PNG/512x512/no-outline/banana.png",
+            "outline": "Assets/PNG/512x512/outline/banana.png",
+            "color-outline": "Assets/PNG/512x512/color-outline/banana.png",
+            "white-outline": "Assets/PNG/512x512/white-outline/banana.png"
+          },
+          "256x256": {
+            "no-outline": "Assets/PNG/256x256/no-outline/banana.png",
+            "outline": "Assets/PNG/256x256/outline/banana.png",
+            "color-outline": "Assets/PNG/256x256/color-outline/banana.png",
+            "white-outline": "Assets/PNG/256x256/white-outline/banana.png"
+          }
+        },
+        "SVG": {
+          "no-outline": "Assets/SVG/no-outline/banana.svg",
+          "outline": "Assets/SVG/outline/banana.svg",
+          "color-outline": "Assets/SVG/color-outline/banana.svg",
+          "white-outline": "Assets/SVG/white-outline/banana.svg"
+        }
+      }
+    },
+    {
+      "display_name": "Blackberry",
+      "filename_slug": "blackberry",
+      "source_folder": "Blackberry",
+      "included_variants": [
+        "no-outline",
+        "outline",
+        "color-outline",
+        "white-outline"
+      ],
+      "files": {
+        "PNG": {
+          "1024x1024": {
+            "no-outline": "Assets/PNG/1024x1024/no-outline/blackberry.png",
+            "outline": "Assets/PNG/1024x1024/outline/blackberry.png",
+            "color-outline": "Assets/PNG/1024x1024/color-outline/blackberry.png",
+            "white-outline": "Assets/PNG/1024x1024/white-outline/blackberry.png"
+          },
+          "512x512": {
+            "no-outline": "Assets/PNG/512x512/no-outline/blackberry.png",
+            "outline": "Assets/PNG/512x512/outline/blackberry.png",
+            "color-outline": "Assets/PNG/512x512/color-outline/blackberry.png",
+            "white-outline": "Assets/PNG/512x512/white-outline/blackberry.png"
+          },
+          "256x256": {
+            "no-outline": "Assets/PNG/256x256/no-outline/blackberry.png",
+            "outline": "Assets/PNG/256x256/outline/blackberry.png",
+            "color-outline": "Assets/PNG/256x256/color-outline/blackberry.png",
+            "white-outline": "Assets/PNG/256x256/white-outline/blackberry.png"
+          }
+        },
+        "SVG": {
+          "no-outline": "Assets/SVG/no-outline/blackberry.svg",
+          "outline": "Assets/SVG/outline/blackberry.svg",
+          "color-outline": "Assets/SVG/color-outline/blackberry.svg",
+          "white-outline": "Assets/SVG/white-outline/blackberry.svg"
+        }
+      }
+    },
+    {
+      "display_name": "Blueberries",
+      "filename_slug": "blueberries",
+      "source_folder": "Blueberries",
+      "included_variants": [
+        "no-outline",
+        "outline",
+        "color-outline",
+        "white-outline"
+      ],
+      "files": {
+        "PNG": {
+          "1024x1024": {
+            "no-outline": "Assets/PNG/1024x1024/no-outline/blueberries.png",
+            "outline": "Assets/PNG/1024x1024/outline/blueberries.png",
+            "color-outline": "Assets/PNG/1024x1024/color-outline/blueberries.png",
+            "white-outline": "Assets/PNG/1024x1024/white-outline/blueberries.png"
+          },
+          "512x512": {
+            "no-outline": "Assets/PNG/512x512/no-outline/blueberries.png",
+            "outline": "Assets/PNG/512x512/outline/blueberries.png",
+            "color-outline": "Assets/PNG/512x512/color-outline/blueberries.png",
+            "white-outline": "Assets/PNG/512x512/white-outline/blueberries.png"
+          },
+          "256x256": {
+            "no-outline": "Assets/PNG/256x256/no-outline/blueberries.png",
+            "outline": "Assets/PNG/256x256/outline/blueberries.png",
+            "color-outline": "Assets/PNG/256x256/color-outline/blueberries.png",
+            "white-outline": "Assets/PNG/256x256/white-outline/blueberries.png"
+          }
+        },
+        "SVG": {
+          "no-outline": "Assets/SVG/no-outline/blueberries.svg",
+          "outline": "Assets/SVG/outline/blueberries.svg",
+          "color-outline": "Assets/SVG/color-outline/blueberries.svg",
+          "white-outline": "Assets/SVG/white-outline/blueberries.svg"
+        }
+      }
+    },
+    {
+      "display_name": "Cherries",
+      "filename_slug": "cherries",
+      "source_folder": "Cherries",
+      "included_variants": [
+        "no-outline",
+        "outline",
+        "color-outline",
+        "white-outline"
+      ],
+      "files": {
+        "PNG": {
+          "1024x1024": {
+            "no-outline": "Assets/PNG/1024x1024/no-outline/cherries.png",
+            "outline": "Assets/PNG/1024x1024/outline/cherries.png",
+            "color-outline": "Assets/PNG/1024x1024/color-outline/cherries.png",
+            "white-outline": "Assets/PNG/1024x1024/white-outline/cherries.png"
+          },
+          "512x512": {
+            "no-outline": "Assets/PNG/512x512/no-outline/cherries.png",
+            "outline": "Assets/PNG/512x512/outline/cherries.png",
+            "color-outline": "Assets/PNG/512x512/color-outline/cherries.png",
+            "white-outline": "Assets/PNG/512x512/white-outline/cherries.png"
+          },
+          "256x256": {
+            "no-outline": "Assets/PNG/256x256/no-outline/cherries.png",
+            "outline": "Assets/PNG/256x256/outline/cherries.png",
+            "color-outline": "Assets/PNG/256x256/color-outline/cherries.png",
+            "white-outline": "Assets/PNG/256x256/white-outline/cherries.png"
+          }
+        },
+        "SVG": {
+          "no-outline": "Assets/SVG/no-outline/cherries.svg",
+          "outline": "Assets/SVG/outline/cherries.svg",
+          "color-outline": "Assets/SVG/color-outline/cherries.svg",
+          "white-outline": "Assets/SVG/white-outline/cherries.svg"
+        }
+      }
+    },
+    {
+      "display_name": "Coconut",
+      "filename_slug": "coconut",
+      "source_folder": "Coconut",
+      "included_variants": [
+        "no-outline",
+        "outline",
+        "color-outline",
+        "white-outline"
+      ],
+      "files": {
+        "PNG": {
+          "1024x1024": {
+            "no-outline": "Assets/PNG/1024x1024/no-outline/coconut.png",
+            "outline": "Assets/PNG/1024x1024/outline/coconut.png",
+            "color-outline": "Assets/PNG/1024x1024/color-outline/coconut.png",
+            "white-outline": "Assets/PNG/1024x1024/white-outline/coconut.png"
+          },
+          "512x512": {
+            "no-outline": "Assets/PNG/512x512/no-outline/coconut.png",
+            "outline": "Assets/PNG/512x512/outline/coconut.png",
+            "color-outline": "Assets/PNG/512x512/color-outline/coconut.png",
+            "white-outline": "Assets/PNG/512x512/white-outline/coconut.png"
+          },
+          "256x256": {
+            "no-outline": "Assets/PNG/256x256/no-outline/coconut.png",
+            "outline": "Assets/PNG/256x256/outline/coconut.png",
+            "color-outline": "Assets/PNG/256x256/color-outline/coconut.png",
+            "white-outline": "Assets/PNG/256x256/white-outline/coconut.png"
+          }
+        },
+        "SVG": {
+          "no-outline": "Assets/SVG/no-outline/coconut.svg",
+          "outline": "Assets/SVG/outline/coconut.svg",
+          "color-outline": "Assets/SVG/color-outline/coconut.svg",
+          "white-outline": "Assets/SVG/white-outline/coconut.svg"
+        }
+      }
+    },
+    {
+      "display_name": "Dragonfruit",
+      "filename_slug": "dragonfruit",
+      "source_folder": "Dragonfruit",
+      "included_variants": [
+        "no-outline",
+        "outline",
+        "color-outline",
+        "white-outline"
+      ],
+      "files": {
+        "PNG": {
+          "1024x1024": {
+            "no-outline": "Assets/PNG/1024x1024/no-outline/dragonfruit.png",
+            "outline": "Assets/PNG/1024x1024/outline/dragonfruit.png",
+            "color-outline": "Assets/PNG/1024x1024/color-outline/dragonfruit.png",
+            "white-outline": "Assets/PNG/1024x1024/white-outline/dragonfruit.png"
+          },
+          "512x512": {
+            "no-outline": "Assets/PNG/512x512/no-outline/dragonfruit.png",
+            "outline": "Assets/PNG/512x512/outline/dragonfruit.png",
+            "color-outline": "Assets/PNG/512x512/color-outline/dragonfruit.png",
+            "white-outline": "Assets/PNG/512x512/white-outline/dragonfruit.png"
+          },
+          "256x256": {
+            "no-outline": "Assets/PNG/256x256/no-outline/dragonfruit.png",
+            "outline": "Assets/PNG/256x256/outline/dragonfruit.png",
+            "color-outline": "Assets/PNG/256x256/color-outline/dragonfruit.png",
+            "white-outline": "Assets/PNG/256x256/white-outline/dragonfruit.png"
+          }
+        },
+        "SVG": {
+          "no-outline": "Assets/SVG/no-outline/dragonfruit.svg",
+          "outline": "Assets/SVG/outline/dragonfruit.svg",
+          "color-outline": "Assets/SVG/color-outline/dragonfruit.svg",
+          "white-outline": "Assets/SVG/white-outline/dragonfruit.svg"
+        }
+      }
+    },
+    {
+      "display_name": "Grapefruit",
+      "filename_slug": "grapefruit",
+      "source_folder": "Grapefruit",
+      "included_variants": [
+        "no-outline",
+        "outline",
+        "color-outline",
+        "white-outline"
+      ],
+      "files": {
+        "PNG": {
+          "1024x1024": {
+            "no-outline": "Assets/PNG/1024x1024/no-outline/grapefruit.png",
+            "outline": "Assets/PNG/1024x1024/outline/grapefruit.png",
+            "color-outline": "Assets/PNG/1024x1024/color-outline/grapefruit.png",
+            "white-outline": "Assets/PNG/1024x1024/white-outline/grapefruit.png"
+          },
+          "512x512": {
+            "no-outline": "Assets/PNG/512x512/no-outline/grapefruit.png",
+            "outline": "Assets/PNG/512x512/outline/grapefruit.png",
+            "color-outline": "Assets/PNG/512x512/color-outline/grapefruit.png",
+            "white-outline": "Assets/PNG/512x512/white-outline/grapefruit.png"
+          },
+          "256x256": {
+            "no-outline": "Assets/PNG/256x256/no-outline/grapefruit.png",
+            "outline": "Assets/PNG/256x256/outline/grapefruit.png",
+            "color-outline": "Assets/PNG/256x256/color-outline/grapefruit.png",
+            "white-outline": "Assets/PNG/256x256/white-outline/grapefruit.png"
+          }
+        },
+        "SVG": {
+          "no-outline": "Assets/SVG/no-outline/grapefruit.svg",
+          "outline": "Assets/SVG/outline/grapefruit.svg",
+          "color-outline": "Assets/SVG/color-outline/grapefruit.svg",
+          "white-outline": "Assets/SVG/white-outline/grapefruit.svg"
+        }
+      }
+    },
+    {
+      "display_name": "Kiwi",
+      "filename_slug": "kiwi",
+      "source_folder": "Kiwi",
+      "included_variants": [
+        "no-outline",
+        "outline",
+        "color-outline",
+        "white-outline"
+      ],
+      "files": {
+        "PNG": {
+          "1024x1024": {
+            "no-outline": "Assets/PNG/1024x1024/no-outline/kiwi.png",
+            "outline": "Assets/PNG/1024x1024/outline/kiwi.png",
+            "color-outline": "Assets/PNG/1024x1024/color-outline/kiwi.png",
+            "white-outline": "Assets/PNG/1024x1024/white-outline/kiwi.png"
+          },
+          "512x512": {
+            "no-outline": "Assets/PNG/512x512/no-outline/kiwi.png",
+            "outline": "Assets/PNG/512x512/outline/kiwi.png",
+            "color-outline": "Assets/PNG/512x512/color-outline/kiwi.png",
+            "white-outline": "Assets/PNG/512x512/white-outline/kiwi.png"
+          },
+          "256x256": {
+            "no-outline": "Assets/PNG/256x256/no-outline/kiwi.png",
+            "outline": "Assets/PNG/256x256/outline/kiwi.png",
+            "color-outline": "Assets/PNG/256x256/color-outline/kiwi.png",
+            "white-outline": "Assets/PNG/256x256/white-outline/kiwi.png"
+          }
+        },
+        "SVG": {
+          "no-outline": "Assets/SVG/no-outline/kiwi.svg",
+          "outline": "Assets/SVG/outline/kiwi.svg",
+          "color-outline": "Assets/SVG/color-outline/kiwi.svg",
+          "white-outline": "Assets/SVG/white-outline/kiwi.svg"
+        }
+      }
+    },
+    {
+      "display_name": "Lemon",
+      "filename_slug": "lemon",
+      "source_folder": "Lemon",
+      "included_variants": [
+        "no-outline",
+        "outline",
+        "color-outline",
+        "white-outline"
+      ],
+      "files": {
+        "PNG": {
+          "1024x1024": {
+            "no-outline": "Assets/PNG/1024x1024/no-outline/lemon.png",
+            "outline": "Assets/PNG/1024x1024/outline/lemon.png",
+            "color-outline": "Assets/PNG/1024x1024/color-outline/lemon.png",
+            "white-outline": "Assets/PNG/1024x1024/white-outline/lemon.png"
+          },
+          "512x512": {
+            "no-outline": "Assets/PNG/512x512/no-outline/lemon.png",
+            "outline": "Assets/PNG/512x512/outline/lemon.png",
+            "color-outline": "Assets/PNG/512x512/color-outline/lemon.png",
+            "white-outline": "Assets/PNG/512x512/white-outline/lemon.png"
+          },
+          "256x256": {
+            "no-outline": "Assets/PNG/256x256/no-outline/lemon.png",
+            "outline": "Assets/PNG/256x256/outline/lemon.png",
+            "color-outline": "Assets/PNG/256x256/color-outline/lemon.png",
+            "white-outline": "Assets/PNG/256x256/white-outline/lemon.png"
+          }
+        },
+        "SVG": {
+          "no-outline": "Assets/SVG/no-outline/lemon.svg",
+          "outline": "Assets/SVG/outline/lemon.svg",
+          "color-outline": "Assets/SVG/color-outline/lemon.svg",
+          "white-outline": "Assets/SVG/white-outline/lemon.svg"
+        }
+      }
+    },
+    {
+      "display_name": "Lime",
+      "filename_slug": "lime",
+      "source_folder": "Lime",
+      "included_variants": [
+        "no-outline",
+        "outline",
+        "color-outline",
+        "white-outline"
+      ],
+      "files": {
+        "PNG": {
+          "1024x1024": {
+            "no-outline": "Assets/PNG/1024x1024/no-outline/lime.png",
+            "outline": "Assets/PNG/1024x1024/outline/lime.png",
+            "color-outline": "Assets/PNG/1024x1024/color-outline/lime.png",
+            "white-outline": "Assets/PNG/1024x1024/white-outline/lime.png"
+          },
+          "512x512": {
+            "no-outline": "Assets/PNG/512x512/no-outline/lime.png",
+            "outline": "Assets/PNG/512x512/outline/lime.png",
+            "color-outline": "Assets/PNG/512x512/color-outline/lime.png",
+            "white-outline": "Assets/PNG/512x512/white-outline/lime.png"
+          },
+          "256x256": {
+            "no-outline": "Assets/PNG/256x256/no-outline/lime.png",
+            "outline": "Assets/PNG/256x256/outline/lime.png",
+            "color-outline": "Assets/PNG/256x256/color-outline/lime.png",
+            "white-outline": "Assets/PNG/256x256/white-outline/lime.png"
+          }
+        },
+        "SVG": {
+          "no-outline": "Assets/SVG/no-outline/lime.svg",
+          "outline": "Assets/SVG/outline/lime.svg",
+          "color-outline": "Assets/SVG/color-outline/lime.svg",
+          "white-outline": "Assets/SVG/white-outline/lime.svg"
+        }
+      }
+    },
+    {
+      "display_name": "Mango",
+      "filename_slug": "mango",
+      "source_folder": "Mango",
+      "included_variants": [
+        "no-outline",
+        "outline",
+        "color-outline",
+        "white-outline"
+      ],
+      "files": {
+        "PNG": {
+          "1024x1024": {
+            "no-outline": "Assets/PNG/1024x1024/no-outline/mango.png",
+            "outline": "Assets/PNG/1024x1024/outline/mango.png",
+            "color-outline": "Assets/PNG/1024x1024/color-outline/mango.png",
+            "white-outline": "Assets/PNG/1024x1024/white-outline/mango.png"
+          },
+          "512x512": {
+            "no-outline": "Assets/PNG/512x512/no-outline/mango.png",
+            "outline": "Assets/PNG/512x512/outline/mango.png",
+            "color-outline": "Assets/PNG/512x512/color-outline/mango.png",
+            "white-outline": "Assets/PNG/512x512/white-outline/mango.png"
+          },
+          "256x256": {
+            "no-outline": "Assets/PNG/256x256/no-outline/mango.png",
+            "outline": "Assets/PNG/256x256/outline/mango.png",
+            "color-outline": "Assets/PNG/256x256/color-outline/mango.png",
+            "white-outline": "Assets/PNG/256x256/white-outline/mango.png"
+          }
+        },
+        "SVG": {
+          "no-outline": "Assets/SVG/no-outline/mango.svg",
+          "outline": "Assets/SVG/outline/mango.svg",
+          "color-outline": "Assets/SVG/color-outline/mango.svg",
+          "white-outline": "Assets/SVG/white-outline/mango.svg"
+        }
+      }
+    },
+    {
+      "display_name": "Orange",
+      "filename_slug": "orange",
+      "source_folder": "Orange",
+      "included_variants": [
+        "no-outline",
+        "outline",
+        "color-outline",
+        "white-outline"
+      ],
+      "files": {
+        "PNG": {
+          "1024x1024": {
+            "no-outline": "Assets/PNG/1024x1024/no-outline/orange.png",
+            "outline": "Assets/PNG/1024x1024/outline/orange.png",
+            "color-outline": "Assets/PNG/1024x1024/color-outline/orange.png",
+            "white-outline": "Assets/PNG/1024x1024/white-outline/orange.png"
+          },
+          "512x512": {
+            "no-outline": "Assets/PNG/512x512/no-outline/orange.png",
+            "outline": "Assets/PNG/512x512/outline/orange.png",
+            "color-outline": "Assets/PNG/512x512/color-outline/orange.png",
+            "white-outline": "Assets/PNG/512x512/white-outline/orange.png"
+          },
+          "256x256": {
+            "no-outline": "Assets/PNG/256x256/no-outline/orange.png",
+            "outline": "Assets/PNG/256x256/outline/orange.png",
+            "color-outline": "Assets/PNG/256x256/color-outline/orange.png",
+            "white-outline": "Assets/PNG/256x256/white-outline/orange.png"
+          }
+        },
+        "SVG": {
+          "no-outline": "Assets/SVG/no-outline/orange.svg",
+          "outline": "Assets/SVG/outline/orange.svg",
+          "color-outline": "Assets/SVG/color-outline/orange.svg",
+          "white-outline": "Assets/SVG/white-outline/orange.svg"
+        }
+      }
+    },
+    {
+      "display_name": "Papaya",
+      "filename_slug": "papaya",
+      "source_folder": "Papaya",
+      "included_variants": [
+        "no-outline",
+        "outline",
+        "color-outline",
+        "white-outline"
+      ],
+      "files": {
+        "PNG": {
+          "1024x1024": {
+            "no-outline": "Assets/PNG/1024x1024/no-outline/papaya.png",
+            "outline": "Assets/PNG/1024x1024/outline/papaya.png",
+            "color-outline": "Assets/PNG/1024x1024/color-outline/papaya.png",
+            "white-outline": "Assets/PNG/1024x1024/white-outline/papaya.png"
+          },
+          "512x512": {
+            "no-outline": "Assets/PNG/512x512/no-outline/papaya.png",
+            "outline": "Assets/PNG/512x512/outline/papaya.png",
+            "color-outline": "Assets/PNG/512x512/color-outline/papaya.png",
+            "white-outline": "Assets/PNG/512x512/white-outline/papaya.png"
+          },
+          "256x256": {
+            "no-outline": "Assets/PNG/256x256/no-outline/papaya.png",
+            "outline": "Assets/PNG/256x256/outline/papaya.png",
+            "color-outline": "Assets/PNG/256x256/color-outline/papaya.png",
+            "white-outline": "Assets/PNG/256x256/white-outline/papaya.png"
+          }
+        },
+        "SVG": {
+          "no-outline": "Assets/SVG/no-outline/papaya.svg",
+          "outline": "Assets/SVG/outline/papaya.svg",
+          "color-outline": "Assets/SVG/color-outline/papaya.svg",
+          "white-outline": "Assets/SVG/white-outline/papaya.svg"
+        }
+      }
+    },
+    {
+      "display_name": "Passionfruit",
+      "filename_slug": "passionfruit",
+      "source_folder": "Passionfruit",
+      "included_variants": [
+        "no-outline",
+        "outline",
+        "color-outline",
+        "white-outline"
+      ],
+      "files": {
+        "PNG": {
+          "1024x1024": {
+            "no-outline": "Assets/PNG/1024x1024/no-outline/passionfruit.png",
+            "outline": "Assets/PNG/1024x1024/outline/passionfruit.png",
+            "color-outline": "Assets/PNG/1024x1024/color-outline/passionfruit.png",
+            "white-outline": "Assets/PNG/1024x1024/white-outline/passionfruit.png"
+          },
+          "512x512": {
+            "no-outline": "Assets/PNG/512x512/no-outline/passionfruit.png",
+            "outline": "Assets/PNG/512x512/outline/passionfruit.png",
+            "color-outline": "Assets/PNG/512x512/color-outline/passionfruit.png",
+            "white-outline": "Assets/PNG/512x512/white-outline/passionfruit.png"
+          },
+          "256x256": {
+            "no-outline": "Assets/PNG/256x256/no-outline/passionfruit.png",
+            "outline": "Assets/PNG/256x256/outline/passionfruit.png",
+            "color-outline": "Assets/PNG/256x256/color-outline/passionfruit.png",
+            "white-outline": "Assets/PNG/256x256/white-outline/passionfruit.png"
+          }
+        },
+        "SVG": {
+          "no-outline": "Assets/SVG/no-outline/passionfruit.svg",
+          "outline": "Assets/SVG/outline/passionfruit.svg",
+          "color-outline": "Assets/SVG/color-outline/passionfruit.svg",
+          "white-outline": "Assets/SVG/white-outline/passionfruit.svg"
+        }
+      }
+    },
+    {
+      "display_name": "Peach",
+      "filename_slug": "peach",
+      "source_folder": "Peach",
+      "included_variants": [
+        "no-outline",
+        "outline",
+        "color-outline",
+        "white-outline"
+      ],
+      "files": {
+        "PNG": {
+          "1024x1024": {
+            "no-outline": "Assets/PNG/1024x1024/no-outline/peach.png",
+            "outline": "Assets/PNG/1024x1024/outline/peach.png",
+            "color-outline": "Assets/PNG/1024x1024/color-outline/peach.png",
+            "white-outline": "Assets/PNG/1024x1024/white-outline/peach.png"
+          },
+          "512x512": {
+            "no-outline": "Assets/PNG/512x512/no-outline/peach.png",
+            "outline": "Assets/PNG/512x512/outline/peach.png",
+            "color-outline": "Assets/PNG/512x512/color-outline/peach.png",
+            "white-outline": "Assets/PNG/512x512/white-outline/peach.png"
+          },
+          "256x256": {
+            "no-outline": "Assets/PNG/256x256/no-outline/peach.png",
+            "outline": "Assets/PNG/256x256/outline/peach.png",
+            "color-outline": "Assets/PNG/256x256/color-outline/peach.png",
+            "white-outline": "Assets/PNG/256x256/white-outline/peach.png"
+          }
+        },
+        "SVG": {
+          "no-outline": "Assets/SVG/no-outline/peach.svg",
+          "outline": "Assets/SVG/outline/peach.svg",
+          "color-outline": "Assets/SVG/color-outline/peach.svg",
+          "white-outline": "Assets/SVG/white-outline/peach.svg"
+        }
+      }
+    },
+    {
+      "display_name": "Pear",
+      "filename_slug": "pear",
+      "source_folder": "Pear",
+      "included_variants": [
+        "no-outline",
+        "outline",
+        "color-outline",
+        "white-outline"
+      ],
+      "files": {
+        "PNG": {
+          "1024x1024": {
+            "no-outline": "Assets/PNG/1024x1024/no-outline/pear.png",
+            "outline": "Assets/PNG/1024x1024/outline/pear.png",
+            "color-outline": "Assets/PNG/1024x1024/color-outline/pear.png",
+            "white-outline": "Assets/PNG/1024x1024/white-outline/pear.png"
+          },
+          "512x512": {
+            "no-outline": "Assets/PNG/512x512/no-outline/pear.png",
+            "outline": "Assets/PNG/512x512/outline/pear.png",
+            "color-outline": "Assets/PNG/512x512/color-outline/pear.png",
+            "white-outline": "Assets/PNG/512x512/white-outline/pear.png"
+          },
+          "256x256": {
+            "no-outline": "Assets/PNG/256x256/no-outline/pear.png",
+            "outline": "Assets/PNG/256x256/outline/pear.png",
+            "color-outline": "Assets/PNG/256x256/color-outline/pear.png",
+            "white-outline": "Assets/PNG/256x256/white-outline/pear.png"
+          }
+        },
+        "SVG": {
+          "no-outline": "Assets/SVG/no-outline/pear.svg",
+          "outline": "Assets/SVG/outline/pear.svg",
+          "color-outline": "Assets/SVG/color-outline/pear.svg",
+          "white-outline": "Assets/SVG/white-outline/pear.svg"
+        }
+      }
+    },
+    {
+      "display_name": "Pineapple",
+      "filename_slug": "pineapple",
+      "source_folder": "Pineapple",
+      "included_variants": [
+        "no-outline",
+        "outline",
+        "color-outline",
+        "white-outline"
+      ],
+      "files": {
+        "PNG": {
+          "1024x1024": {
+            "no-outline": "Assets/PNG/1024x1024/no-outline/pineapple.png",
+            "outline": "Assets/PNG/1024x1024/outline/pineapple.png",
+            "color-outline": "Assets/PNG/1024x1024/color-outline/pineapple.png",
+            "white-outline": "Assets/PNG/1024x1024/white-outline/pineapple.png"
+          },
+          "512x512": {
+            "no-outline": "Assets/PNG/512x512/no-outline/pineapple.png",
+            "outline": "Assets/PNG/512x512/outline/pineapple.png",
+            "color-outline": "Assets/PNG/512x512/color-outline/pineapple.png",
+            "white-outline": "Assets/PNG/512x512/white-outline/pineapple.png"
+          },
+          "256x256": {
+            "no-outline": "Assets/PNG/256x256/no-outline/pineapple.png",
+            "outline": "Assets/PNG/256x256/outline/pineapple.png",
+            "color-outline": "Assets/PNG/256x256/color-outline/pineapple.png",
+            "white-outline": "Assets/PNG/256x256/white-outline/pineapple.png"
+          }
+        },
+        "SVG": {
+          "no-outline": "Assets/SVG/no-outline/pineapple.svg",
+          "outline": "Assets/SVG/outline/pineapple.svg",
+          "color-outline": "Assets/SVG/color-outline/pineapple.svg",
+          "white-outline": "Assets/SVG/white-outline/pineapple.svg"
+        }
+      }
+    },
+    {
+      "display_name": "Plum",
+      "filename_slug": "plum",
+      "source_folder": "Plum",
+      "included_variants": [
+        "no-outline",
+        "outline",
+        "color-outline",
+        "white-outline"
+      ],
+      "files": {
+        "PNG": {
+          "1024x1024": {
+            "no-outline": "Assets/PNG/1024x1024/no-outline/plum.png",
+            "outline": "Assets/PNG/1024x1024/outline/plum.png",
+            "color-outline": "Assets/PNG/1024x1024/color-outline/plum.png",
+            "white-outline": "Assets/PNG/1024x1024/white-outline/plum.png"
+          },
+          "512x512": {
+            "no-outline": "Assets/PNG/512x512/no-outline/plum.png",
+            "outline": "Assets/PNG/512x512/outline/plum.png",
+            "color-outline": "Assets/PNG/512x512/color-outline/plum.png",
+            "white-outline": "Assets/PNG/512x512/white-outline/plum.png"
+          },
+          "256x256": {
+            "no-outline": "Assets/PNG/256x256/no-outline/plum.png",
+            "outline": "Assets/PNG/256x256/outline/plum.png",
+            "color-outline": "Assets/PNG/256x256/color-outline/plum.png",
+            "white-outline": "Assets/PNG/256x256/white-outline/plum.png"
+          }
+        },
+        "SVG": {
+          "no-outline": "Assets/SVG/no-outline/plum.svg",
+          "outline": "Assets/SVG/outline/plum.svg",
+          "color-outline": "Assets/SVG/color-outline/plum.svg",
+          "white-outline": "Assets/SVG/white-outline/plum.svg"
+        }
+      }
+    },
+    {
+      "display_name": "Pomegranate",
+      "filename_slug": "pomegranate",
+      "source_folder": "Pomegranate",
+      "included_variants": [
+        "no-outline",
+        "outline",
+        "color-outline",
+        "white-outline"
+      ],
+      "files": {
+        "PNG": {
+          "1024x1024": {
+            "no-outline": "Assets/PNG/1024x1024/no-outline/pomegranate.png",
+            "outline": "Assets/PNG/1024x1024/outline/pomegranate.png",
+            "color-outline": "Assets/PNG/1024x1024/color-outline/pomegranate.png",
+            "white-outline": "Assets/PNG/1024x1024/white-outline/pomegranate.png"
+          },
+          "512x512": {
+            "no-outline": "Assets/PNG/512x512/no-outline/pomegranate.png",
+            "outline": "Assets/PNG/512x512/outline/pomegranate.png",
+            "color-outline": "Assets/PNG/512x512/color-outline/pomegranate.png",
+            "white-outline": "Assets/PNG/512x512/white-outline/pomegranate.png"
+          },
+          "256x256": {
+            "no-outline": "Assets/PNG/256x256/no-outline/pomegranate.png",
+            "outline": "Assets/PNG/256x256/outline/pomegranate.png",
+            "color-outline": "Assets/PNG/256x256/color-outline/pomegranate.png",
+            "white-outline": "Assets/PNG/256x256/white-outline/pomegranate.png"
+          }
+        },
+        "SVG": {
+          "no-outline": "Assets/SVG/no-outline/pomegranate.svg",
+          "outline": "Assets/SVG/outline/pomegranate.svg",
+          "color-outline": "Assets/SVG/color-outline/pomegranate.svg",
+          "white-outline": "Assets/SVG/white-outline/pomegranate.svg"
+        }
+      }
+    },
+    {
+      "display_name": "Raspberry",
+      "filename_slug": "raspberry",
+      "source_folder": "Raspberry",
+      "included_variants": [
+        "no-outline",
+        "outline",
+        "color-outline",
+        "white-outline"
+      ],
+      "files": {
+        "PNG": {
+          "1024x1024": {
+            "no-outline": "Assets/PNG/1024x1024/no-outline/raspberry.png",
+            "outline": "Assets/PNG/1024x1024/outline/raspberry.png",
+            "color-outline": "Assets/PNG/1024x1024/color-outline/raspberry.png",
+            "white-outline": "Assets/PNG/1024x1024/white-outline/raspberry.png"
+          },
+          "512x512": {
+            "no-outline": "Assets/PNG/512x512/no-outline/raspberry.png",
+            "outline": "Assets/PNG/512x512/outline/raspberry.png",
+            "color-outline": "Assets/PNG/512x512/color-outline/raspberry.png",
+            "white-outline": "Assets/PNG/512x512/white-outline/raspberry.png"
+          },
+          "256x256": {
+            "no-outline": "Assets/PNG/256x256/no-outline/raspberry.png",
+            "outline": "Assets/PNG/256x256/outline/raspberry.png",
+            "color-outline": "Assets/PNG/256x256/color-outline/raspberry.png",
+            "white-outline": "Assets/PNG/256x256/white-outline/raspberry.png"
+          }
+        },
+        "SVG": {
+          "no-outline": "Assets/SVG/no-outline/raspberry.svg",
+          "outline": "Assets/SVG/outline/raspberry.svg",
+          "color-outline": "Assets/SVG/color-outline/raspberry.svg",
+          "white-outline": "Assets/SVG/white-outline/raspberry.svg"
+        }
+      }
+    },
+    {
+      "display_name": "Strawberry",
+      "filename_slug": "strawberry",
+      "source_folder": "Strawberry",
+      "included_variants": [
+        "no-outline",
+        "outline",
+        "color-outline",
+        "white-outline"
+      ],
+      "files": {
+        "PNG": {
+          "1024x1024": {
+            "no-outline": "Assets/PNG/1024x1024/no-outline/strawberry.png",
+            "outline": "Assets/PNG/1024x1024/outline/strawberry.png",
+            "color-outline": "Assets/PNG/1024x1024/color-outline/strawberry.png",
+            "white-outline": "Assets/PNG/1024x1024/white-outline/strawberry.png"
+          },
+          "512x512": {
+            "no-outline": "Assets/PNG/512x512/no-outline/strawberry.png",
+            "outline": "Assets/PNG/512x512/outline/strawberry.png",
+            "color-outline": "Assets/PNG/512x512/color-outline/strawberry.png",
+            "white-outline": "Assets/PNG/512x512/white-outline/strawberry.png"
+          },
+          "256x256": {
+            "no-outline": "Assets/PNG/256x256/no-outline/strawberry.png",
+            "outline": "Assets/PNG/256x256/outline/strawberry.png",
+            "color-outline": "Assets/PNG/256x256/color-outline/strawberry.png",
+            "white-outline": "Assets/PNG/256x256/white-outline/strawberry.png"
+          }
+        },
+        "SVG": {
+          "no-outline": "Assets/SVG/no-outline/strawberry.svg",
+          "outline": "Assets/SVG/outline/strawberry.svg",
+          "color-outline": "Assets/SVG/color-outline/strawberry.svg",
+          "white-outline": "Assets/SVG/white-outline/strawberry.svg"
+        }
+      }
+    },
+    {
+      "display_name": "Watermelon",
+      "filename_slug": "watermelon",
+      "source_folder": "Watermelon",
+      "included_variants": [
+        "no-outline",
+        "outline",
+        "color-outline",
+        "white-outline"
+      ],
+      "files": {
+        "PNG": {
+          "1024x1024": {
+            "no-outline": "Assets/PNG/1024x1024/no-outline/watermelon.png",
+            "outline": "Assets/PNG/1024x1024/outline/watermelon.png",
+            "color-outline": "Assets/PNG/1024x1024/color-outline/watermelon.png",
+            "white-outline": "Assets/PNG/1024x1024/white-outline/watermelon.png"
+          },
+          "512x512": {
+            "no-outline": "Assets/PNG/512x512/no-outline/watermelon.png",
+            "outline": "Assets/PNG/512x512/outline/watermelon.png",
+            "color-outline": "Assets/PNG/512x512/color-outline/watermelon.png",
+            "white-outline": "Assets/PNG/512x512/white-outline/watermelon.png"
+          },
+          "256x256": {
+            "no-outline": "Assets/PNG/256x256/no-outline/watermelon.png",
+            "outline": "Assets/PNG/256x256/outline/watermelon.png",
+            "color-outline": "Assets/PNG/256x256/color-outline/watermelon.png",
+            "white-outline": "Assets/PNG/256x256/white-outline/watermelon.png"
+          }
+        },
+        "SVG": {
+          "no-outline": "Assets/SVG/no-outline/watermelon.svg",
+          "outline": "Assets/SVG/outline/watermelon.svg",
+          "color-outline": "Assets/SVG/color-outline/watermelon.svg",
+          "white-outline": "Assets/SVG/white-outline/watermelon.svg"
+        }
+      }
+    }
+  ]
+}
