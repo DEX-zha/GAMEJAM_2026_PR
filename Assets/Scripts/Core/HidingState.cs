@@ -1,48 +1,47 @@
 using UnityEngine;
 
-public class HidingState : MonoBehaviour, IState
+public class HidingState : IState
 {
-    [SerializeField] private float _hidingTimerMax = 300f;
+    private GameManager _gameManager;
+    private float _duration;
+    private float _timeRemaining;
 
-    private float _hidingTimerCurrent;
-    private int _lastLoggedSecond = -1;
-    private bool _hasTimedOut;
+    public float GetTimeRemaining()
+    {
+        return Mathf.Max(0f, _timeRemaining);
+    }
 
-    public float TimeRemaining => Mathf.Max(0f, _hidingTimerMax - _hidingTimerCurrent);
+    public HidingState(GameManager gameManager, float duration)
+    {
+        _gameManager = gameManager;
+        _duration = duration;
+    }
 
     public void Enter()
     {
-        _hidingTimerCurrent = _hidingTimerMax;
-        _lastLoggedSecond = -1;
-        _hasTimedOut = false;
-        Debug.Log("Entering Hiding State");
+        _timeRemaining = _duration;
 
-        // TODO: Spawn the hiding player.
-        // TODO: Spawn the fruit basket.
-        // TODO: Set up the map.
+        // TODO: Switch le joueur en Hider + activer les controles
+        // TODO: Tp le joueur + activer les controles
+        // TODO: Afficher le bon panel avec UIManager
     }
 
     public void Tick(float deltaTime)
     {
-        if (_hasTimedOut) return;
+        _timeRemaining -= deltaTime;
 
-        _hidingTimerCurrent -= deltaTime;
+        // TODO: Timer
+        // TODO: Si tous les fruits placés -> ControllerSwapState
 
-        // Log once per elapsed second instead of once per frame.
-        int elapsedSeconds = Mathf.FloorToInt(_hidingTimerCurrent);
-        if (elapsedSeconds != _lastLoggedSecond)
+        if (_timeRemaining <= 0f)
         {
-            _lastLoggedSecond = elapsedSeconds;
-            Debug.Log($"Hiding Timer: {elapsedSeconds}/{_hidingTimerMax:0}s");
-        }
-
-        if (_hidingTimerCurrent <= 0)
-        {
-            _hasTimedOut = true;
-            // TODO: Transition to another state, e.g. FoundState/GameOverState via the state machine.
-            Debug.Log("Hiding time is over. Transitioning to another state.");
+            _gameManager.ChangeState(new ControllerSwapState(_gameManager));
         }
     }
 
-    public void Exit() { }
+    public void Exit()
+    {
+        // TODO: Désactiver les contrôles
+        // TODO: Cacher le panel
+    }
 }

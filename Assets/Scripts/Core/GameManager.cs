@@ -2,21 +2,41 @@ using UnityEngine;
 
 public class GameManager : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    [SerializeField] private float hidingDuration = 300f;
+    [SerializeField] private float huntingDuration = 300f;
+
+    // TODO: Ajouter les références nécessaires aux states (PlayerManager, UIManager, spawn points, ...)
+
     private EntityStateMachine _stateMachine;
-    void Start()
+
+    public float GetHidingDuration()
     {
-        _stateMachine.TransitionTo(new HidingState());
+        return hidingDuration;
     }
 
-    void Awake()
+    public float GetHuntingDuration()
+    {
+        return huntingDuration;
+    }
+
+    private void Awake()
     {
         _stateMachine = new EntityStateMachine();
     }
 
-    // Update is called once per frame
-    void Update()
+    private void Start()
+    {
+        // Flow : RoleSelectionState -> HidingState -> ControllerSwapState -> HuntingState -> ScoreState
+        ChangeState(new RoleSelectionState(this));
+    }
+
+    private void Update()
     {
         _stateMachine.Tick(Time.deltaTime);
+    }
+
+    public void ChangeState(IState newState)
+    {
+        _stateMachine.TransitionTo(newState);
     }
 }
