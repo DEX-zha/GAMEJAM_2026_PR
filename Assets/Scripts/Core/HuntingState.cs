@@ -21,21 +21,18 @@ public class HuntingState : IState
     {
         _timeRemaining = _duration;
 
-        // TODO: Switch le joueur en Hunter
         _gameManager.GetPlayerManager().SwitchPlayerMode(false);
         _gameManager.GetPlayerManager().TeleportPlayer(_gameManager.GetHuntingSpawnPoint().position);
         _gameManager.GetPlayerManager().SetGameplayControlsEnabled(true);
-        // TODO: Afficher le bon panel avec UIManager
-        //_gameManager.GetUIManager().ShowInGameHUD();
+        _gameManager.GetUIManager().ShowHuntingHUD();
     }
 
     public void Tick(float deltaTime)
     {
         _timeRemaining -= deltaTime;
 
-        // TODO: Timer
         // TODO: Si tous les fruits trouvés -> scoreState
-
+        _gameManager.GetUIManager().GetHuntingHUD().SetTimer(_timeRemaining, _duration);
         if (_timeRemaining <= 0f)
         {
             _gameManager.ChangeState(new ScoreState(_gameManager));
@@ -44,8 +41,6 @@ public class HuntingState : IState
 
     public void Exit()
     {
-        // TODO: Désactiver les contrôles
         _gameManager.GetPlayerManager().SetGameplayControlsEnabled(false);
-        // TODO: Cacher le panel
     }
 }

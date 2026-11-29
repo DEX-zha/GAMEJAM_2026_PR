@@ -8,80 +8,80 @@ public class UIManager : MonoBehaviour
     [SerializeField] private Selectable MainMenuPannelToSelect;
     [SerializeField] private GameObject SettingsMenuPannel;
     [SerializeField] private Selectable SettingsMenuPannelToSelect;
-    [SerializeField] private GameObject MatchMakingMenuPannel;
-    [SerializeField] private Selectable MatchMakingMenuPannelToSelect;
+    [SerializeField] private GameObject RoleSelectionPanel;
+    [SerializeField] private Selectable RoleSelectionPanelToSelect;
+    [SerializeField] private GameObject ControllerSwapPanel;
+    [SerializeField] private Selectable ControllerSwapPanelToSelect;
     [SerializeField] private GameObject ScoreScreenPannel;
     [SerializeField] private Selectable ScoreScreenPannelToSelect;
-    [SerializeField] private GameObject InGameHUDPannel;
+    [SerializeField] private GameObject HidingHUDPannel;
+    [SerializeField] private GameObject HuntingHUDPannel;
     [SerializeField] private GameObject PauseMenuPannel;
     [SerializeField] private Selectable PauseMenuPannelToSelect;
 
     private void Awake() {
+        HideAllPanels();
         MainMenuPannel.SetActive(true);
+    }
+
+    private void HideAllPanels() {
+        MainMenuPannel.SetActive(false);
         SettingsMenuPannel.SetActive(false);
-        MatchMakingMenuPannel.SetActive(false);
+        RoleSelectionPanel.SetActive(false);
+        ControllerSwapPanel.SetActive(false);
         ScoreScreenPannel.SetActive(false);
-        InGameHUDPannel.SetActive(false);
+        HidingHUDPannel.SetActive(false);
+        HuntingHUDPannel.SetActive(false);
         PauseMenuPannel.SetActive(false);
+    }
+
+    private void ShowPanel(GameObject panel, Selectable toSelect = null) {
+        HideAllPanels();
+        panel.SetActive(true);
+
+        if (toSelect != null) {
+            eventSystem.SetSelectedGameObject(toSelect.gameObject);
+        }
     }
 
     public void ShowMainMenu() {
-        MainMenuPannel.SetActive(true);
-        eventSystem.SetSelectedGameObject(MainMenuPannelToSelect.gameObject);
-        SettingsMenuPannel.SetActive(false);
-        MatchMakingMenuPannel.SetActive(false);
-        ScoreScreenPannel.SetActive(false);
-        InGameHUDPannel.SetActive(false);
-        PauseMenuPannel.SetActive(false);
+        ShowPanel(MainMenuPannel, MainMenuPannelToSelect);
     }
 
     public void ShowSettingsMenu() {
-        MainMenuPannel.SetActive(false);
-        SettingsMenuPannel.SetActive(true);
-        eventSystem.SetSelectedGameObject(SettingsMenuPannelToSelect.gameObject);
-        MatchMakingMenuPannel.SetActive(false);
-        ScoreScreenPannel.SetActive(false);
-        InGameHUDPannel.SetActive(false);
-        PauseMenuPannel.SetActive(false);
+        ShowPanel(SettingsMenuPannel, SettingsMenuPannelToSelect);
     }
 
-    public void ShowMatchMakingMenu() {
-        MainMenuPannel.SetActive(false);
-        SettingsMenuPannel.SetActive(false);
-        MatchMakingMenuPannel.SetActive(true);
-        eventSystem.SetSelectedGameObject(MatchMakingMenuPannelToSelect.gameObject);
-        ScoreScreenPannel.SetActive(false);
-        InGameHUDPannel.SetActive(false);
-        PauseMenuPannel.SetActive(false);
+    public void ShowRoleSelection() {
+        ShowPanel(RoleSelectionPanel, RoleSelectionPanelToSelect);
     }
 
     public void ShowScoreScreen() {
-        MainMenuPannel.SetActive(false);
-        SettingsMenuPannel.SetActive(false);
-        MatchMakingMenuPannel.SetActive(false);
-        ScoreScreenPannel.SetActive(true);
-        eventSystem.SetSelectedGameObject(ScoreScreenPannelToSelect.gameObject);
-        InGameHUDPannel.SetActive(false);
-        PauseMenuPannel.SetActive(false);
+        ShowPanel(ScoreScreenPannel, ScoreScreenPannelToSelect);
     }
 
-    public void ShowInGameHUD() {
-        MainMenuPannel.SetActive(false);
-        SettingsMenuPannel.SetActive(false);
-        MatchMakingMenuPannel.SetActive(false);
-        ScoreScreenPannel.SetActive(false);
-        InGameHUDPannel.SetActive(true);
-        PauseMenuPannel.SetActive(false);
+    public void ShowHidingHUD() {
+        ShowPanel(HidingHUDPannel);
+    }
+
+    public void ShowHuntingHUD() {
+        ShowPanel(HuntingHUDPannel);
     }
 
     public void ShowPauseMenu() {
-        MainMenuPannel.SetActive(false);
-        SettingsMenuPannel.SetActive(false);
-        MatchMakingMenuPannel.SetActive(false);
-        ScoreScreenPannel.SetActive(false);
-        InGameHUDPannel.SetActive(false);
-        eventSystem.SetSelectedGameObject(PauseMenuPannelToSelect.gameObject);
-        PauseMenuPannel.SetActive(true);
+        ShowPanel(PauseMenuPannel, PauseMenuPannelToSelect);
+    }
+
+    public void ShowControllerSwap() {
+        ShowPanel(ControllerSwapPanel, ControllerSwapPanelToSelect);
+    }
+
+    public HidingPanelManager GetHidingHUD() {
+        return HidingHUDPannel.GetComponent<HidingPanelManager>();
+    }
+
+    public HuntingPanelManager GetHuntingHUD() {
+        return HuntingHUDPannel.GetComponent<HuntingPanelManager>();
     }
 
     public void QuitGame() {
