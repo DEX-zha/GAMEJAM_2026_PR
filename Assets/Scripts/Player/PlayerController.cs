@@ -138,6 +138,23 @@ public class PlayerController : MonoBehaviour
         }
     }
 
+    public void TeleportTo(Vector3 position)
+    {
+        transform.position = position;
+
+        if (_rb != null)
+        {
+            // The Rigidbody owns the transform (dynamic body + interpolation), so the
+            // transform must be pushed to the physics body or the teleport gets overwritten.
+            _rb.linearVelocity = Vector3.zero;
+            _rb.angularVelocity = Vector3.zero;
+            _rb.position = position;
+        }
+
+        Physics.SyncTransforms();
+        Debug.Log($"[PlayerController] Teleported. Transform: {transform.position} | Rigidbody: {(_rb != null ? _rb.position.ToString() : "no Rigidbody")}");
+    }
+
     public void SetControlsEnabled(bool enabled)
     {
         if (_input == null)
