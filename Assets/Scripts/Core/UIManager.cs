@@ -84,6 +84,10 @@ public class UIManager : MonoBehaviour
         return HuntingHUDPannel.GetComponent<HuntingPanelManager>();
     }
 
+    public ScorePanelManager GetScorePanel() {
+        return ScoreScreenPannel.GetComponent<ScorePanelManager>();
+    }
+
     public void QuitGame() {
 #if UNITY_EDITOR
         UnityEditor.EditorApplication.isPlaying = false;

@@ -4,6 +4,7 @@ public class GameManager : MonoBehaviour
 {
     [SerializeField] private float hidingDuration = 300f;
     [SerializeField] private float huntingDuration = 300f;
+    [SerializeField] private int totalFruits = 5;
 
     [SerializeField] private Transform _hidingSpawnPoint;
     [SerializeField] private Transform _huntingSpawnPoint;
@@ -21,6 +22,11 @@ public class GameManager : MonoBehaviour
     public float GetHuntingDuration()
     {
         return huntingDuration;
+    }
+
+    public int GetTotalFruits()
+    {
+        return totalFruits;
     }
 
     public Transform GetHidingSpawnPoint()

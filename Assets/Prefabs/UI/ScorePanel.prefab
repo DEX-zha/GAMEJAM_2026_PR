@@ -1993,6 +1993,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3228728514054507239}
   - component: {fileID: 4610840335375014138}
+  - component: {fileID: 1341515693745005174}
   m_Layer: 5
   m_Name: ScorePanel
   m_TagString: Untagged
@@ -2044,6 +2045,18 @@ MonoBehaviour:
   player2Crown: {fileID: 6328087035172312220}
   nextSection: {fileID: 7734273908190657888}
   endSection: {fileID: 5140307714208183765}
+--- !u!114 &1341515693745005174
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6079556839929860716}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fccc3d568666f4559babbfdd1edbb2f3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PendingPanelManager
 --- !u!1 &6101440417684691546
 GameObject:
   m_ObjectHideFlags: 0

@@ -18,8 +18,8 @@ public class ScorePanelManager : MonoBehaviour
 
     public int computeScore(int foundedFruits, int totalFruits, float timeRemaining, float totalTime)
     {
-        float fruitScore = (float)foundedFruits / (float)totalFruits;
-        float timeScore = timeRemaining / totalTime;
+        float fruitScore = totalFruits > 0 ? (float)foundedFruits / totalFruits : 0f;
+        float timeScore = totalTime > 0f ? Mathf.Clamp01(timeRemaining / totalTime) : 0f;
 
         float totalScore = (fruitScore * 0.7f + timeScore * 0.3f) * 100f;
         return Mathf.RoundToInt(totalScore);
