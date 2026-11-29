@@ -1076,6 +1076,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerManager
   playerHiding: {fileID: 195837270}
   playerHunter: {fileID: 195837271}
+  playerController: {fileID: 195837268}
 --- !u!1 &253263634
 GameObject:
   m_ObjectHideFlags: 0

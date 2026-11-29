@@ -4,6 +4,7 @@ public class PlayerManager : MonoBehaviour
 {
     [SerializeField] private PlayerHiding playerHiding;
     [SerializeField] private PlayerHunter playerHunter;
+    [SerializeField] private PlayerController playerController;
 
     private bool isHiding = true;
 
@@ -14,6 +15,9 @@ public class PlayerManager : MonoBehaviour
 
         if (playerHunter == null)
             playerHunter = GetComponent<PlayerHunter>();
+
+        if (playerController == null)
+            playerController = GetComponent<PlayerController>();
     }
 
     private void Start()
@@ -34,5 +38,17 @@ public class PlayerManager : MonoBehaviour
 
         if (playerHunter != null)
             playerHunter.enabled = !hiding;
+    }
+
+    public void SetGameplayControlsEnabled(bool enabled)
+    {
+        if (playerHiding != null)
+            playerHiding.SetControlsEnabled(enabled);
+
+        if (playerHunter != null)
+            playerHunter.SetControlsEnabled(enabled);
+
+        if (playerController != null)
+            playerController.SetControlsEnabled(enabled);
     }
 }

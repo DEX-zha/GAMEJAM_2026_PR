@@ -57,4 +57,14 @@ public class PlayerHunter : MonoBehaviour
         Destroy(target.gameObject);
     }
 
+    public void SetControlsEnabled(bool enabled)
+    {
+        if (_input == null)
+            return;
+
+        if (enabled)
+            _input.Player.Enable();
+        else
+            _input.Player.Disable();
+    }
 }

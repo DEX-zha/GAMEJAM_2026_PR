@@ -91,4 +91,15 @@ public class PlayerHiding : MonoBehaviour
             sticky = held.gameObject.AddComponent<StickToTarget>();
         sticky.Stick(target.transform, col, hit.collider);
     }
+
+    public void SetControlsEnabled(bool enabled)
+    {
+        if (_input == null)
+            return;
+
+        if (enabled)
+            _input.Player.Enable();
+        else
+            _input.Player.Disable();
+    }
 }

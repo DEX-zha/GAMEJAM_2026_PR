@@ -137,4 +137,15 @@ public class PlayerController : MonoBehaviour
             _currentSpeed = moveSpeed;
         }
     }
+
+    public void SetControlsEnabled(bool enabled)
+    {
+        if (_input == null)
+            return;
+
+        if (enabled)
+            _input.Player.Enable();
+        else
+            _input.Player.Disable();
+    }
 }
