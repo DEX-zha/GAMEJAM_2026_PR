@@ -22,8 +22,12 @@ public class HidingState : IState
         _timeRemaining = _duration;
 
         // TODO: Switch le joueur en Hider + activer les controles
+        _gameManager.GetPlayerManager().SwitchPlayerMode(true);
+        _gameManager.GetPlayerManager().SetGameplayControlsEnabled(true);
         // TODO: Tp le joueur + activer les controles
+        _gameManager.GetPlayerManager().TeleportPlayer(_gameManager.GetHidingSpawnPoint().position);
         // TODO: Afficher le bon panel avec UIManager
+        //_gameManager.GetUIManager().ShowInGameHUD();
     }
 
     public void Tick(float deltaTime)
@@ -42,6 +46,9 @@ public class HidingState : IState
     public void Exit()
     {
         // TODO: Désactiver les contrôles
-        // TODO: Cacher le panel
+        _gameManager.GetPlayerManager().SetGameplayControlsEnabled(false);
+        // TODO: Cacher le panel FAUT UNE METHODE POUR LE SWAP HIDING HUNTING
+    
+
     }
 }

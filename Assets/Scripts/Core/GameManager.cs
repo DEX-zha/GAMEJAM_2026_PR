@@ -5,7 +5,11 @@ public class GameManager : MonoBehaviour
     [SerializeField] private float hidingDuration = 300f;
     [SerializeField] private float huntingDuration = 300f;
 
-    // TODO: Ajouter les références nécessaires aux states (PlayerManager, UIManager, spawn points, ...)
+    [SerializeField] private Transform _hidingSpawnPoint;
+    [SerializeField] private Transform _huntingSpawnPoint;
+    [SerializeField] private PlayerManager _playerManager;
+    [SerializeField] private UIManager _uiManager;
+    [SerializeField] private ScoreManager _scoreManager;
 
     private EntityStateMachine _stateMachine;
 
@@ -19,8 +23,33 @@ public class GameManager : MonoBehaviour
         return huntingDuration;
     }
 
+    public Transform GetHidingSpawnPoint()
+    {
+        return _hidingSpawnPoint;
+    }
+
+    public Transform GetHuntingSpawnPoint()
+    {
+        return _huntingSpawnPoint;
+    }
+
+    public PlayerManager GetPlayerManager()
+    {
+        return _playerManager;
+    }
+
+    public UIManager GetUIManager()
+    {
+        return _uiManager;
+    }
+
+    public ScoreManager GetScoreManager()
+    {
+        return _scoreManager;
+    }
     private void Awake()
     {
+
         _stateMachine = new EntityStateMachine();
     }
 

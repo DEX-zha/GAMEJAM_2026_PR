@@ -22,7 +22,11 @@ public class HuntingState : IState
         _timeRemaining = _duration;
 
         // TODO: Switch le joueur en Hunter
+        _gameManager.GetPlayerManager().SwitchPlayerMode(false);
+        _gameManager.GetPlayerManager().TeleportPlayer(_gameManager.GetHuntingSpawnPoint().position);
+        _gameManager.GetPlayerManager().SetGameplayControlsEnabled(true);
         // TODO: Afficher le bon panel avec UIManager
+        //_gameManager.GetUIManager().ShowInGameHUD();
     }
 
     public void Tick(float deltaTime)
@@ -41,6 +45,7 @@ public class HuntingState : IState
     public void Exit()
     {
         // TODO: Désactiver les contrôles
+        _gameManager.GetPlayerManager().SetGameplayControlsEnabled(false);
         // TODO: Cacher le panel
     }
 }

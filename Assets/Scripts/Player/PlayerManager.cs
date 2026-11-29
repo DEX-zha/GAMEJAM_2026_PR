@@ -40,6 +40,17 @@ public class PlayerManager : MonoBehaviour
             playerHunter.enabled = !hiding;
     }
 
+    public void TeleportPlayer(Vector3 position)
+    {
+        if (playerController == null)
+        {
+            Debug.LogError($"[PlayerManager] playerController is missing on '{name}', cannot teleport the player.");
+            return;
+        }
+
+        playerController.TeleportTo(position);
+    }
+
     public void SetGameplayControlsEnabled(bool enabled)
     {
         if (playerHiding != null)
