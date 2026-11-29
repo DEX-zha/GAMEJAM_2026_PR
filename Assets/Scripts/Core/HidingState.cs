@@ -21,22 +21,18 @@ public class HidingState : IState
     {
         _timeRemaining = _duration;
 
-        // TODO: Switch le joueur en Hider + activer les controles
         _gameManager.GetPlayerManager().SwitchPlayerMode(true);
         _gameManager.GetPlayerManager().SetGameplayControlsEnabled(true);
-        // TODO: Tp le joueur + activer les controles
         _gameManager.GetPlayerManager().TeleportPlayer(_gameManager.GetHidingSpawnPoint().position);
-        // TODO: Afficher le bon panel avec UIManager
-        //_gameManager.GetUIManager().ShowInGameHUD();
+        _gameManager.GetUIManager().ShowHidingHUD();
     }
 
     public void Tick(float deltaTime)
     {
         _timeRemaining -= deltaTime;
 
-        // TODO: Timer
         // TODO: Si tous les fruits placés -> ControllerSwapState
-
+        _gameManager.GetUIManager().GetHidingHUD().SetTimer(_timeRemaining, _duration);
         if (_timeRemaining <= 0f)
         {
             _gameManager.ChangeState(new ControllerSwapState(_gameManager));
@@ -45,10 +41,7 @@ public class HidingState : IState
 
     public void Exit()
     {
-        // TODO: Désactiver les contrôles
         _gameManager.GetPlayerManager().SetGameplayControlsEnabled(false);
-        // TODO: Cacher le panel FAUT UNE METHODE POUR LE SWAP HIDING HUNTING
-    
 
     }
 }

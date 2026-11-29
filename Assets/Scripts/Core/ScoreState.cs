@@ -10,8 +10,8 @@ public class ScoreState : IState
     public void Enter()
     {
         // TODO: Calculer le score de la manche (à voir si on compte le temps restant x le nombre d'objets trouvés / restants)
-        // TODO: Afficher le bon panel avec UIManager
-        // TODO: Controle désactivé
+        _gameManager.GetUIManager().ShowScoreScreen();
+        _gameManager.GetPlayerManager().SetGameplayControlsEnabled(false);
     }
 
     public void Tick(float deltaTime)
