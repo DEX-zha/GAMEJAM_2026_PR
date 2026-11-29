@@ -16,3 +16,6 @@ public struct ItemUnstuckEvent
     public GameObject item;
 }
 
+public struct PendingNextEvent
+{
+}
