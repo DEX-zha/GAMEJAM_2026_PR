@@ -6,3 +6,13 @@ public struct ItemFoundEvent
     public GameObject item;
 }
 
+public struct ItemHiddenEvent
+{
+    public GameObject item;
+}
+
+public struct ItemUnstuckEvent
+{
+    public GameObject item;
+}
+

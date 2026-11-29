@@ -55,7 +55,7 @@ public class PlayerHiding : MonoBehaviour
             return;
 
         Ray ray = new Ray(cameraTransform.position, cameraTransform.forward);
-        if (!Physics.Raycast(ray, out RaycastHit hit, placeDistance, ~0, QueryTriggerInteraction.Ignore))
+        if (!Physics.Raycast(ray, out RaycastHit hit, placeDistance))
             return;
 
         if (!string.IsNullOrEmpty(hiddenItemTag) && hit.collider.CompareTag(hiddenItemTag))
@@ -70,18 +70,36 @@ public class PlayerHiding : MonoBehaviour
 
         playerInteraction.ReleaseHeldItem();
 
-        held.transform.rotation = Quaternion.FromToRotation(Vector3.up, hit.normal);
+        Vector3 surfaceNormal = hit.normal.sqrMagnitude > 0.0001f ? hit.normal.normalized : Vector3.up;
+        held.transform.rotation = Quaternion.FromToRotation(Vector3.up, surfaceNormal);
         held.transform.position = hit.point;
 
         Physics.SyncTransforms();
         Collider col = held.GetComponentInChildren<Collider>();
-        if (col != null)
+        if (col != null && col.enabled)
         {
-            Vector3 extents = col.bounds.extents;
-            float offset = Mathf.Abs(hit.normal.x) * extents.x
-                         + Mathf.Abs(hit.normal.y) * extents.y
-                         + Mathf.Abs(hit.normal.z) * extents.z;
-            held.transform.position = hit.point + hit.normal * offset;
+            bool supportsClosestPoint = col is BoxCollider
+                                     || col is SphereCollider
+                                     || col is CapsuleCollider
+                                     || (col is MeshCollider meshCollider && meshCollider.convex);
+
+            if (supportsClosestPoint)
+            {
+                Vector3 probe = col.bounds.center - surfaceNormal * (col.bounds.size.magnitude + 1f);
+                Vector3 contactPoint = col.ClosestPoint(probe);
+                held.transform.position += hit.point - contactPoint;
+            }
+            else
+            {
+                Vector3 extents = col.bounds.extents;
+                float offset = Mathf.Abs(surfaceNormal.x) * extents.x
+                             + Mathf.Abs(surfaceNormal.y) * extents.y
+                             + Mathf.Abs(surfaceNormal.z) * extents.z;
+                Vector3 pivotToCenter = col.bounds.center - held.transform.position;
+                held.transform.position = hit.point + surfaceNormal * offset - pivotToCenter;
+            }
+
+            Physics.SyncTransforms();
         }
 
         if (held.TryGetComponent(out Rigidbody rb))
@@ -90,6 +108,8 @@ public class PlayerHiding : MonoBehaviour
         if (!held.TryGetComponent(out StickToTarget sticky))
             sticky = held.gameObject.AddComponent<StickToTarget>();
         sticky.Stick(target.transform, col, hit.collider);
+
+        EventBus<ItemHiddenEvent>.Raise(new ItemHiddenEvent { item = held.gameObject });
     }
 
     public void SetControlsEnabled(bool enabled)

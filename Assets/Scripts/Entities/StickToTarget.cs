@@ -36,6 +36,8 @@ public class StickToTarget : MonoBehaviour
 
     public void Unstick()
     {
+        bool wasStuck = IsStuck;
+
         if (_ownCollider != null && _targetCollider != null)
             Physics.IgnoreCollision(_ownCollider, _targetCollider, false);
 
@@ -43,6 +45,9 @@ public class StickToTarget : MonoBehaviour
         _ownCollider = null;
         _targetCollider = null;
         enabled = false;
+
+        if (wasStuck)
+            EventBus<ItemUnstuckEvent>.Raise(new ItemUnstuckEvent { item = gameObject });
     }
 
     private void Update() => SyncToTarget();
